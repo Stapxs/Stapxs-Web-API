@@ -52,7 +52,7 @@ func (s *SSQQService) GetSponsorList() any {
 		return map[string]any{"error": "AFD 配置缺失"}
 	}
 
-	params := map[string]any{"page": 1, "per_page": 100}
+	params := map[string]any{"page": 1}
 	paramsStr, _ := json.Marshal(params)
 	timestamp := time.Now().Unix()
 	signRaw := fmt.Sprintf("%sparams%sts%duser_id%s", s.afdToken, string(paramsStr), timestamp, s.afdUserID)
