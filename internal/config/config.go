@@ -16,6 +16,8 @@ type Config struct {
 	UmamiUser   string
 	UmamiPass   string
 	UmamiSiteID string
+	SteamKey    string
+	SteamID     string
 }
 
 func Load() Config {
@@ -40,5 +42,7 @@ func Load() Config {
 		UmamiUser:   os.Getenv("UMAMI_USER"),
 		UmamiPass:   os.Getenv("UMAMI_PASSWORD"),
 		UmamiSiteID: os.Getenv("UMAMI_SITE_ID"),
+		SteamKey:    os.Getenv("STEAM_KEY"),
+		SteamID:     os.Getenv("STEAM_ID"),
 	}
 }

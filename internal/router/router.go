@@ -12,6 +12,7 @@ func Register(
 	toolHandler *handler.ToolHandler,
 	innerHandler *handler.InnerHandler,
 	ssqqHandler *handler.SSQQHandler,
+	steamHandler *handler.SteamHandler,
 ) {
 	h.GET("/", rootHandler.Hello)
 	h.GET("/healthz", rootHandler.Health)
@@ -46,4 +47,7 @@ func Register(
 	ssqq.GET("/umami/sessions", ssqqHandler.UmamiSessionsNoTime)
 	ssqq.GET("/umami/sessions/:time", ssqqHandler.UmamiSessions)
 	ssqq.POST("/umami/sessions/:time/filter", ssqqHandler.UmamiSessionsFilter)
+
+	steam := h.Group("/steam")
+	steam.GET("/status", steamHandler.GetPlayerStatus)
 }

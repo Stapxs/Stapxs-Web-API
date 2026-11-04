@@ -32,6 +32,7 @@ func main() {
 	toolService := service.NewToolService()
 	innerService := service.NewInnerService(cfg.HomeAddress, cfg.HomeToken)
 	umamiService := service.NewUmamiService(cfg.UmamiSiteID, cfg.UmamiUser, cfg.UmamiPass)
+	steamService := service.NewSteamService(cfg.SteamKey, cfg.SteamID)
 	ssqqService, err := service.NewSSQQService(cfg.AFDToken, cfg.AFDUserID, cfg.GPGSignKey, umamiService)
 	if err != nil {
 		panic(err)
@@ -42,6 +43,7 @@ func main() {
 	toolHandler := handler.NewToolHandler(toolService)
 	innerHandler := handler.NewInnerHandler(innerService)
 	ssqqHandler := handler.NewSSQQHandler(ssqqService)
+	steamHandler := handler.NewSteamHandler(steamService)
 
 	h := server.New(server.WithHostPorts(fmt.Sprintf(":%s", cfg.Port)))
 	h.Use(middleware.Recovery())
@@ -51,7 +53,7 @@ func main() {
 		c.Next(ctx)
 	})
 
-	router.Register(h, rootHandler, textHandler, toolHandler, innerHandler, ssqqHandler)
+	router.Register(h, rootHandler, textHandler, toolHandler, innerHandler, ssqqHandler, steamHandler)
 
 	go h.Spin()
 	waitForShutdown(h)
