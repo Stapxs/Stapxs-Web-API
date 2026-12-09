@@ -18,6 +18,9 @@ services:
     environment:
       APP_PORT: ${APP_PORT:-3000}
       APP_VERSION: ${APP_VERSION:-0.0.3}
+    volumes:
+      # 博客仓库挂载：宿主机 BLOG_DIR_HOST（缺省 ./blog） -> 容器内 BLOG_DIR（缺省 /blog）
+      - "${BLOG_DIR_HOST:-./blog}:${BLOG_DIR:-/blog}"
     ports:
       - "${APP_PORT:-3000}:${APP_PORT:-3000}"
     healthcheck:

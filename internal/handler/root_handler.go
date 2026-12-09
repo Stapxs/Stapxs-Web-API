@@ -65,6 +65,12 @@ func (h *RootHandler) Info(ctx context.Context, c *app.RequestContext) {
 			"description": "获取 Home Assistant 实体状态并移除敏感字段。",
 		},
 		map[string]any{
+			"type":        "inner",
+			"address":     "/inner/blog/update",
+			"name":        "博客自动更新",
+			"description": "在 BLOG_DIR 目录执行 git pull。",
+		},
+		map[string]any{
 			"type":        "ssqq",
 			"address":     "/ssqq/sponsor",
 			"name":        "爱发电赞助者信息",

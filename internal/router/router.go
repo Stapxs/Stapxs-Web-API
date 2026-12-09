@@ -30,6 +30,7 @@ func Register(
 
 	inner := h.Group("/inner")
 	inner.GET("/home/:id", innerHandler.GetHomeInfo)
+	inner.POST("/blog/update", innerHandler.UpdateBlog)
 
 	ssqq := h.Group("/ssqq")
 	ssqq.GET("/sponsor", ssqqHandler.GetSponsorList)

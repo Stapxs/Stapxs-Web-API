@@ -31,6 +31,7 @@ func main() {
 
 	toolService := service.NewToolService()
 	innerService := service.NewInnerService(cfg.HomeAddress, cfg.HomeToken)
+	blogService := service.NewBlogService(cfg.BlogDir, cfg.BlogToken)
 	umamiService := service.NewUmamiService(cfg.UmamiSiteID, cfg.UmamiUser, cfg.UmamiPass)
 	steamService := service.NewSteamService(cfg.SteamKey, cfg.SteamID)
 	ssqqService, err := service.NewSSQQService(cfg.AFDToken, cfg.AFDUserID, cfg.GPGSignKey, umamiService)
@@ -41,7 +42,7 @@ func main() {
 	rootHandler := handler.NewRootHandler(cfg.AppVersion)
 	textHandler := handler.NewTextHandler(textService)
 	toolHandler := handler.NewToolHandler(toolService)
-	innerHandler := handler.NewInnerHandler(innerService)
+	innerHandler := handler.NewInnerHandler(innerService, blogService)
 	ssqqHandler := handler.NewSSQQHandler(ssqqService)
 	steamHandler := handler.NewSteamHandler(steamService)
 

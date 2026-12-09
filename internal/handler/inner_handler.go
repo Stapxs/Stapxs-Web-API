@@ -2,20 +2,43 @@ package handler
 
 import (
 	"context"
+	"strings"
 
 	"github.com/cloudwego/hertz/pkg/app"
 	"stapxs-web-api/hertz-api/internal/service"
 )
 
 type InnerHandler struct {
-	service *service.InnerService
+	service     *service.InnerService
+	blogService *service.BlogService
 }
 
-func NewInnerHandler(s *service.InnerService) *InnerHandler {
-	return &InnerHandler{service: s}
+func NewInnerHandler(s *service.InnerService, blog *service.BlogService) *InnerHandler {
+	return &InnerHandler{service: s, blogService: blog}
 }
 
 func (h *InnerHandler) GetHomeInfo(ctx context.Context, c *app.RequestContext) {
 	id := c.Param("id")
 	c.JSON(200, h.service.GetHomeInfo(id))
+}
+
+// UpdateBlog 校验请求头 token（或 X-Update-Token）与 BLOG_AUTO_UPDATE_TOKEN，
+// 一致时在 BLOG_DIR 指向的博客目录执行 git pull。
+func (h *InnerHandler) UpdateBlog(ctx context.Context, c *app.RequestContext) {
+	token := strings.TrimSpace(string(c.Request.Header.Peek("token")))
+	if token == "" {
+		token = strings.TrimSpace(string(c.Request.Header.Peek("X-Update-Token")))
+	}
+	if !h.blogService.CheckToken(token) {
+		c.JSON(401, map[string]any{"error": "无效的更新 Token"})
+		return
+	}
+
+	output, err := h.blogService.Pull(ctx)
+	if err != nil {
+		c.JSON(500, map[string]any{"error": err.Error(), "output": output})
+		return
+	}
+
+	c.JSON(200, map[string]any{"status": "ok", "output": output})
 }

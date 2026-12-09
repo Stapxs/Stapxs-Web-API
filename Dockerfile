@@ -23,7 +23,7 @@ ARG ALPINE_MIRROR=
 RUN if [ -n "${ALPINE_MIRROR}" ]; then \
       printf '%s\n' "${ALPINE_MIRROR}/v3.21/main" "${ALPINE_MIRROR}/v3.21/community" > /etc/apk/repositories; \
     fi \
-    && apk add --no-cache ca-certificates tzdata wget gnupg \
+    && apk add --no-cache ca-certificates tzdata wget gnupg git \
     && addgroup -S app \
     && adduser -S app -G app
 
