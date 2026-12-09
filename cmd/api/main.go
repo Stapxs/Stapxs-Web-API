@@ -31,7 +31,7 @@ func main() {
 
 	toolService := service.NewToolService()
 	innerService := service.NewInnerService(cfg.HomeAddress, cfg.HomeToken)
-	blogService := service.NewBlogService(cfg.BlogDir, cfg.BlogToken, cfg.BlogGitProxy)
+	blogService := service.NewBlogService(cfg.BlogDir, cfg.BlogToken, cfg.BlogGitProxy, cfg.BlogGitStrategy)
 	umamiService := service.NewUmamiService(cfg.UmamiSiteID, cfg.UmamiUser, cfg.UmamiPass)
 	steamService := service.NewSteamService(cfg.SteamKey, cfg.SteamID)
 	ssqqService, err := service.NewSSQQService(cfg.AFDToken, cfg.AFDUserID, cfg.GPGSignKey, umamiService)

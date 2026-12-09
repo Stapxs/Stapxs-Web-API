@@ -18,9 +18,10 @@ type Config struct {
 	UmamiSiteID string
 	SteamKey    string
 	SteamID     string
-	BlogDir      string
-	BlogToken    string
-	BlogGitProxy string
+	BlogDir        string
+	BlogToken      string
+	BlogGitProxy   string
+	BlogGitStrategy string
 }
 
 func Load() Config {
@@ -47,8 +48,9 @@ func Load() Config {
 		UmamiSiteID:  os.Getenv("UMAMI_SITE_ID"),
 		SteamKey:     os.Getenv("STEAM_KEY"),
 		SteamID:      os.Getenv("STEAM_ID"),
-		BlogDir:      os.Getenv("BLOG_DIR"),
-		BlogToken:    os.Getenv("BLOG_AUTO_UPDATE_TOKEN"),
-		BlogGitProxy: os.Getenv("BLOG_GIT_PROXY"),
+		BlogDir:         os.Getenv("BLOG_DIR"),
+		BlogToken:       os.Getenv("BLOG_AUTO_UPDATE_TOKEN"),
+		BlogGitProxy:    os.Getenv("BLOG_GIT_PROXY"),
+		BlogGitStrategy: os.Getenv("BLOG_GIT_STRATEGY"),
 	}
 }

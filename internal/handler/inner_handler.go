@@ -23,7 +23,7 @@ func (h *InnerHandler) GetHomeInfo(ctx context.Context, c *app.RequestContext) {
 }
 
 // UpdateBlog 校验请求头 token（或 X-Update-Token）与 BLOG_AUTO_UPDATE_TOKEN，
-// 一致时在 BLOG_DIR 指向的博客目录执行 git pull。
+// 通过后按 BLOG_GIT_STRATEGY 策略（缺省 fetch + reset --hard）同步 BLOG_DIR 的博客仓库。
 func (h *InnerHandler) UpdateBlog(ctx context.Context, c *app.RequestContext) {
 	token := strings.TrimSpace(string(c.Request.Header.Peek("token")))
 	if token == "" {

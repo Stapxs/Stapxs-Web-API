@@ -68,7 +68,7 @@ func (h *RootHandler) Info(ctx context.Context, c *app.RequestContext) {
 			"type":        "inner",
 			"address":     "/inner/blog/update",
 			"name":        "博客自动更新",
-			"description": "在 BLOG_DIR 目录执行 git pull。",
+			"description": "按 BLOG_GIT_STRATEGY 策略同步 BLOG_DIR 博客仓库至远端最新。",
 		},
 		map[string]any{
 			"type":        "ssqq",
